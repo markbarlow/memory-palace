@@ -39,4 +39,4 @@ Only to stumble at the third, delivered quizzically with rising intonation, effe
 
 *...and tomorrow?*  
 
-Epizeuxis be damned! Macbeth's nihilistic despair instantly and inadvertently turned into comic relief. Mr Gleave could not contain his delight, applauding this unique and surely never-repeated confounded delivery of the famous line.
+Epizeuxis be damned! Macbeth's nihilistic despair inadvertently turned into confounded comic relief. Mr Gleave could not contain his delight, applauding this unique and surely never-repeated delivery of the famous line.
