@@ -4,6 +4,8 @@ title: Stuttering in a second language
 tags:
   - language
   - books
+period: "February 2026"
+period_years: [2026]
 ---
 
 In Mishima's *The Temple of the Golden Pavilion*, the protagonist Mizoguchi has a stutter. At one point, it is suggested that stutterers speak more fluently in a second language.

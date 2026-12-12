@@ -3,6 +3,8 @@ layout: post
 title: A few small beers
 tags:
   - language
+period: "1995, March 2026"
+period_years: [1995, 2026]
 ---
 
 
