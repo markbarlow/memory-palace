@@ -90,11 +90,17 @@ layout: page
         }
       }
 
+      // A selected tag's name is wrapped so it can share the chip's highlight
       if (slug === '') {
         status.textContent = 'All ' + total + ' posts';
       } else {
-        status.textContent = 'Showing ' + shown + (shown === 1 ? ' post' : ' posts') +
-          ' tagged ' + active.getAttribute('data-label');
+        var name = document.createElement('span');
+        name.className = 'tags-filter-name';
+        name.textContent = active.getAttribute('data-label');
+        status.textContent = '';
+        status.appendChild(document.createTextNode(
+          'Showing ' + shown + (shown === 1 ? ' post' : ' posts') + ' tagged '));
+        status.appendChild(name);
       }
     }
 

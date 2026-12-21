@@ -73,8 +73,17 @@ blockquote {
     &.is-active {
       color: $accent-color;
       border-bottom-color: $accent-color;
+
+      .taxonomy-count {
+        color: inherit;
+      }
     }
   }
+}
+
+/* Tag name in the tags page status line, matching the selected chip */
+.tags-filter-name {
+  color: $accent-color;
 }
 
 .taxonomy-section {
