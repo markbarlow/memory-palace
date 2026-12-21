@@ -2,9 +2,30 @@
 layout: page
 ---
 
+{% comment %}
+  Tags page: tag chips above a compact title + date list of every post.
+
+  Picking a chip sets the URL hash (e.g. /tags/#music) and the script below
+  hides posts without that tag, so the links in each post's tag list
+  (tag_archive_path: /tags/#) land on a pre-filtered list. One tag at a time;
+  without JavaScript the full list shows.
+
+  Nothing on this page may have an id equal to a tag slug, or changing the
+  hash would scroll the page instead of just filtering it.
+
+  The previous card-per-tag design is kept at /tags/cards/ (tags-cards.md).
+{% endcomment %}
+
 {{ content }}
 
-<ul class="taxonomy-index">
+{% assign total_posts = site.posts | size %}
+
+<ul class="taxonomy-index tags-filter">
+  <li>
+    <a href="#" data-tag="">
+      <strong>All</strong> <span class="taxonomy-count">{{ total_posts }}</span>
+    </a>
+  </li>
   {% assign tags_max = 0 %}
   {% for tag in site.tags %}
     {% if tag[1].size > tags_max %}
@@ -15,7 +36,7 @@ layout: page
     {% for tag in site.tags %}
       {% if tag[1].size == i %}
         <li>
-          <a href="#{{ tag[0] | slugify }}">
+          <a href="#{{ tag[0] | slugify }}" data-tag="{{ tag[0] | slugify }}" data-label="{{ tag[0] }}">
             <strong>{{ tag[0] }}</strong> <span class="taxonomy-count">{{ i }}</span>
           </a>
         </li>
@@ -24,25 +45,72 @@ layout: page
   {% endfor %}
 </ul>
 
-{% assign tags_max = 0 %}
-{% for tag in site.tags %}
-  {% if tag[1].size > tags_max %}
-    {% assign tags_max = tag[1].size %}
-  {% endif %}
-{% endfor %}
+<p class="tags-filter-status" aria-live="polite">All {{ total_posts }} posts</p>
 
-{% for i in (1..tags_max) reversed %}
-  {% for tag in site.tags %}
-    {% if tag[1].size == i %}
-      <section id="{{ tag[0] | slugify | downcase }}" class="taxonomy-section">
-        <h2 class="taxonomy-title">{{ tag[0] }}</h2>
-        <div class="entries-{{ page.entries_layout | default: 'list' }}">
-          {% for entry in tag.last %}
-            {% include entry.html %}
-          {% endfor %}
-        </div>
-        <a href="#page-title" class="back-to-top">{{ site.data.text[site.locale].back_to_top | default: 'Back to Top' }} &uarr;</a>
-      </section>
-    {% endif %}
-  {% endfor %}
-{% endfor %}
+{% include posts-title-list.html posts=site.posts %}
+
+<script>
+  (function () {
+    var chips = document.querySelectorAll('.tags-filter a[data-tag]');
+    var items = document.querySelectorAll('.archive-list .archive-item');
+    var status = document.querySelector('.tags-filter-status');
+    var total = items.length;
+
+    function chipFor(slug) {
+      for (var i = 0; i < chips.length; i++) {
+        if (chips[i].getAttribute('data-tag') === slug) return chips[i];
+      }
+      return null;
+    }
+
+    function applyFilter() {
+      var slug = decodeURIComponent(location.hash.replace(/^#/, ''));
+      var active = chipFor(slug);
+      // An empty or unknown hash shows everything
+      if (!active) {
+        slug = '';
+        active = chipFor('');
+      }
+
+      var shown = 0;
+      for (var i = 0; i < items.length; i++) {
+        var tags = (items[i].getAttribute('data-tags') || '').split(' ');
+        var match = slug === '' || tags.indexOf(slug) !== -1;
+        items[i].hidden = !match;
+        if (match) shown++;
+      }
+
+      for (var j = 0; j < chips.length; j++) {
+        var isActive = chips[j] === active;
+        chips[j].classList.toggle('is-active', isActive);
+        if (isActive) {
+          chips[j].setAttribute('aria-current', 'true');
+        } else {
+          chips[j].removeAttribute('aria-current');
+        }
+      }
+
+      if (slug === '') {
+        status.textContent = 'All ' + total + ' posts';
+      } else {
+        status.textContent = 'Showing ' + shown + (shown === 1 ? ' post' : ' posts') +
+          ' tagged ' + active.getAttribute('data-label');
+      }
+    }
+
+    // Clicking the selected chip again clears the filter
+    for (var k = 0; k < chips.length; k++) {
+      chips[k].addEventListener('click', function (event) {
+        if (this.classList.contains('is-active') && this.getAttribute('data-tag') !== '') {
+          event.preventDefault();
+          history.pushState(null, '', location.pathname + location.search);
+          applyFilter();
+        }
+      });
+    }
+
+    window.addEventListener('hashchange', applyFilter);
+    window.addEventListener('popstate', applyFilter);
+    applyFilter();
+  })();
+</script>

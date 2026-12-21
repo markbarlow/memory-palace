@@ -58,3 +58,16 @@
   margin-bottom: 0.5em;
   font-family: $base-font-family;
 }
+
+/* Tags page: the chips filter the list by hiding rows. `hidden` alone is not
+   enough because .archive-item sets display: flex. */
+
+.archive-item[hidden] {
+  display: none;
+}
+
+.tags-filter-status {
+  margin: 2em 0 0.5em;
+  font-family: $meta-font-family;
+  font-size: 0.8em;
+}

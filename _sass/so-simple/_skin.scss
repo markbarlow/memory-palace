@@ -68,6 +68,12 @@ blockquote {
     &:hover {
       color: $accent-color;
     }
+
+    /* Selected filter on the tags page */
+    &.is-active {
+      color: $accent-color;
+      border-bottom-color: $accent-color;
+    }
   }
 }
 
