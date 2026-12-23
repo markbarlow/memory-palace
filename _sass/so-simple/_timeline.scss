@@ -1,0 +1,129 @@
+/* ==========================================================================
+   Timeline page (_layouts/timeline.html). Colours are in _skin.scss.
+   ========================================================================== */
+
+.layout--timeline {
+  .page-wrapper {
+    max-width: $xlarge;
+  }
+
+  .page-title {
+    text-align: center;
+  }
+}
+
+.timeline-scroll {
+  overflow-x: auto;
+  padding-bottom: 0.5em;
+}
+
+.timeline-axis {
+  display: none;
+  min-width: 1152px; /* 48 columns of 24px; narrower screens scroll */
+
+  .js & {
+    display: flex;
+  }
+}
+
+.timeline-year {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.timeline-dots {
+  display: flex;
+  flex-direction: column-reverse; /* dots stack up from the axis */
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding-bottom: 8px;
+  border-bottom: 1px solid;
+}
+
+.timeline-dot {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.timeline-tick {
+  width: 2px;
+  height: 6px;
+}
+
+/* The year above the dots of the column being looked at */
+.timeline-float {
+  display: none;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  white-space: nowrap;
+
+  .is-shown & {
+    display: block;
+    animation: timeline-pop 0.18s ease-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .is-shown & {
+      animation: none;
+    }
+  }
+}
+
+@keyframes timeline-pop {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.timeline-label {
+  align-self: center;
+  height: 32px;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 32px;
+  white-space: nowrap;
+}
+
+.timeline-lists {
+  max-width: 640px;
+  min-height: 30em; /* keeps the footer low, and still, on years with few posts */
+  margin: 2em auto 5em;
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding: 0.25em 0;
+  }
+
+  a {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.timeline-count {
+  font-size: 0.6em;
+  font-weight: 300;
+}

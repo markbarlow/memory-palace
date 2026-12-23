@@ -1,0 +1,126 @@
+---
+layout: page
+---
+
+{% comment %}
+  Timeline: one column per year, one dot per post that lists that year in
+  `period_years`, running from the earliest such year to the latest. Built from
+  site.posts, so it updates on every build and future-dated posts stay off.
+
+  Hovering a column previews its titles; clicking, tapping or arrow keys keep a
+  year selected. Without JavaScript the columns are hidden and the titles are
+  listed year by year. Styles: _sass/so-simple/_timeline.scss and _skin.scss.
+{% endcomment %}
+
+{{ content }}
+
+{% assign posts = site.posts | reverse %}
+{% assign first_year = nil %}
+{% assign last_year = nil %}
+{% for post in posts %}
+  {% for year in post.period_years %}
+    {% if first_year == nil or year < first_year %}{% assign first_year = year %}{% endif %}
+    {% if last_year == nil or year > last_year %}{% assign last_year = year %}{% endif %}
+  {% endfor %}
+{% endfor %}
+
+{% if first_year %}
+  <div class="timeline">
+    <div class="timeline-scroll">
+      <div class="timeline-axis">
+        {% assign busiest = 0 %}
+        {% for year in (first_year..last_year) %}
+          {% assign year_posts = posts | where_exp: "post", "post.period_years contains year" %}
+          {% assign count = year_posts | size %}
+          {% if count > busiest %}{% assign busiest = count %}{% endif %}
+          {% assign decade = year | modulo: 10 %}
+          <button type="button" class="timeline-year{% if decade == 0 %} is-decade{% endif %}" data-year="{{ year }}" tabindex="-1" aria-pressed="false" aria-label="{{ year }}, {% if count == 0 %}no posts{% elsif count == 1 %}1 post{% else %}{{ count }} posts{% endif %}">
+            <span class="timeline-dots">
+              {%- for post in year_posts -%}<span class="timeline-dot"></span>{%- endfor -%}
+              {%- if count == 0 -%}<span class="timeline-tick"></span>{%- endif -%}
+              {%- if decade != 0 -%}<span class="timeline-float" aria-hidden="true">{{ year }}</span>{%- endif -%}
+            </span>
+            <span class="timeline-label">{% if decade == 0 %}{{ year }}{% endif %}</span>
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="timeline-lists" aria-live="polite">
+      {% for year in (first_year..last_year) %}
+        {% assign year_posts = posts | where_exp: "post", "post.period_years contains year" %}
+        {% assign count = year_posts | size %}
+        <section class="timeline-list" data-year="{{ year }}"{% if count == 0 %} hidden{% endif %}>
+          <h2 class="timeline-heading">{{ year }} <span class="timeline-count">{% if count == 0 %}no posts{% elsif count == 1 %}1 post{% else %}{{ count }} posts{% endif %}</span></h2>
+          {% if count == 0 %}
+            <p>No posts about this year yet.</p>
+          {% else %}
+            <ul>
+              {% for post in year_posts %}
+                <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </section>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% comment %}Room for the tallest column plus its hover year{% endcomment %}
+  <style>.timeline-dots { min-height: {{ busiest | times: 14 | plus: 44 | at_least: 180 }}px; }</style>
+
+  <script>
+    (function () {
+      var buttons = [].slice.call(document.querySelectorAll('.timeline-year'));
+      var lists = [].slice.call(document.querySelectorAll('.timeline-list'));
+      var axis = document.querySelector('.timeline-axis');
+      var scroller = document.querySelector('.timeline-scroll');
+      var canHover = window.matchMedia('(hover: hover)');
+      var selected = 0;
+
+      // Open on the latest year that has posts
+      buttons.forEach(function (button, i) {
+        if (button.querySelector('.timeline-dot')) selected = i;
+      });
+
+      function show(index) {
+        buttons.forEach(function (button, i) {
+          button.classList.toggle('is-shown', i === index);
+        });
+        var year = buttons[index].getAttribute('data-year');
+        lists.forEach(function (list) {
+          list.hidden = list.getAttribute('data-year') !== year;
+        });
+      }
+
+      function select(index) {
+        selected = index;
+        buttons.forEach(function (button, i) {
+          button.tabIndex = i === index ? 0 : -1;
+          button.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+        });
+        show(index);
+      }
+
+      buttons.forEach(function (button, i) {
+        button.addEventListener('click', function () { select(i); });
+        button.addEventListener('focus', function () { select(i); });
+        button.addEventListener('mouseenter', function () {
+          if (canHover.matches) show(i);
+        });
+        button.addEventListener('keydown', function (event) {
+          var step = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
+          if (!step || !buttons[i + step]) return;
+          event.preventDefault();
+          buttons[i + step].focus();
+        });
+      });
+
+      axis.addEventListener('mouseleave', function () { show(selected); });
+
+      select(selected);
+      // Narrow screens scroll sideways: start at the recent end
+      scroller.scrollLeft = scroller.scrollWidth;
+    })();
+  </script>
+{% endif %}

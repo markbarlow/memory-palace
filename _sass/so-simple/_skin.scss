@@ -610,3 +610,58 @@ figure.highlight {
     color: $base09;
   }
 }
+
+/* Timeline page */
+
+.timeline-count {
+  color: mix($text-color, $background-color, 70%);
+}
+
+.timeline-dots {
+  border-bottom-color: mix($text-color, $background-color, 35%);
+}
+
+.timeline-dot {
+  background: $accent-color;
+}
+
+.timeline-tick {
+  background: mix($text-color, $background-color, 35%);
+}
+
+.timeline-float {
+  color: $text-color;
+}
+
+.timeline-year {
+  &:hover,
+  &:focus {
+    background: none;
+    color: inherit;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $accent-color;
+    outline-offset: -2px;
+  }
+
+  &.is-shown {
+    background: rgba($accent-color, 0.14);
+
+    .timeline-dot {
+      background: $text-color;
+    }
+
+    .timeline-label {
+      color: $accent-color;
+    }
+  }
+}
+
+.timeline-lists a {
+  color: inherit;
+
+  &:hover {
+    color: $accent-color;
+  }
+}
