@@ -7,8 +7,8 @@ tags:
   - music
   - running
   - work
-period: "2021-2026 and counting"
-period_years: [2021, 2022, 2023, 2024, 2025, 2026]
+period: "2025-2026 and counting"
+period_years: [2025, 2026]
 ---
 
 ![Open gate with sign saying keep it locked](/memory-palace/assets/images/posts/blog/2026/gate-unlocked.jpg)
