@@ -4,6 +4,8 @@
   url: /
 - title: Posts
   url: /archive/by-year/
+- title: Timeline
+  url: /timeline/
 - title: Tags
   url: /tags/
 - title: Search
